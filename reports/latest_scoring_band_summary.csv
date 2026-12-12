@@ -1,0 +1,4 @@
+risk_band,enrolments,share_pct,mean_probability
+High,8417,38.99,0.7997
+Medium,4279,19.82,0.2299
+Low,8893,41.19,0.0547

@@ -1,0 +1,9 @@
+signal,psi,status
+Predicted dropout probability,1.6984,Action required
+days_since_last_activity,1.141,Action required
+activity_count_14d,0.1736,Monitor closely
+activity_count_28d,0.495,Action required
+pathway_completion_share,0.222,Monitor closely
+days_since_enrollment,1.6027,Action required
+days_in_current_module,1.21,Action required
+mentorship_session_count,0.0271,Stable
