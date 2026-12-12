@@ -40,13 +40,35 @@ All figures below come from the simulated Code Klyro dataset (snapshot date 1 No
 - Learners with assigned mentor true and zero mentorship sessions: 2,371
 - Enrolments that never started (zero activity and zero module progress, retained): 3,928 (7.16 percent)
 
-## 3. Enrolment status and label agreement at 1 November 2026
+## 3. Enrolment status, label agreement, and exploratory findings at 1 November 2026
 
 - Active enrolments: 21,721 (39.59 percent)
 - Dropped enrolments: 19,125 (34.86 percent)
 - Completed enrolments: 14,018 (25.55 percent)
 - Agreement between rebuilt 21-day rule and supplied dropout flag: 99.76 percent (54,732 of 54,864)
 - Disagreements: 132 active enrolments with inactivity gaps of 22 to 38 days (median 23.0 days)
+
+### Rebuilt 21-day dropout rates by segment (all 54,864 enrolments)
+
+- By pathway: Data Analyst 35.59 percent (n = 22,142), Web Developer 37.51 percent (n = 18,908), Python Foundations 31.00 percent (n = 13,814)
+- By learner type: Professional 37.39 percent (n = 24,259), Student 38.91 percent (n = 19,762), Organizational 23.04 percent (n = 10,843)
+- By acquisition channel: Organization invite 23.02 percent (n = 8,960), Admin bulk upload 23.10 percent (n = 1,883), Referral 37.23 percent (n = 8,907), Newsletter 37.38 percent (n = 4,435), Organic search 37.04 percent (n = 10,853), Paid ads 37.09 percent (n = 8,838), Social media 40.84 percent (n = 10,988)
+- By enrolment month: 2026-03 33.49 percent (n = 866), 2026-04 44.40 percent (n = 4,534), 2026-05 45.92 percent (n = 11,249), 2026-06 43.03 percent (n = 5,082), 2026-07 39.32 percent (n = 11,737), 2026-08 34.23 percent (n = 5,615), 2026-09 23.56 percent (n = 12,133), 2026-10 5.67 percent (n = 3,648)
+
+### Module drop-off shares among dropped enrolments
+
+- Data Analyst: never started (module 0, peak) 19.71 percent; modules 1 to 2 combined 33.03 percent
+- Web Developer: never started (module 0) 18.61 percent; module 1 (peak) 18.67 percent; modules 1 to 2 combined 32.23 percent
+- Python Foundations: never started (module 0, peak) 22.95 percent; modules 1 to 2 combined 34.70 percent
+
+### Median engagement and assessment metrics (active versus dropped enrolments)
+
+- Total activity events: 31.0 active vs 9.0 dropped
+- Distinct active days: 9.0 active vs 3.0 dropped
+- Capped activity time: 474.0 minutes active vs 129.0 minutes dropped
+- Assessments completed: 2.0 active vs 1.0 dropped
+- Mean assessment score: 79.2 active vs 77.5 dropped
+- Assessment pass rate: 1.00 active vs 0.86 dropped
 
 ## 4. Snapshot eligibility and positive rates (21-day main definition)
 
@@ -57,6 +79,7 @@ All figures below come from the simulated Code Klyro dataset (snapshot date 1 No
 - Test snapshot forward label agreement with supplied dropout flag: 99.47 percent
 - Latest scoring snapshot (1 November 2026): 21,589 eligible active enrolments (21,318 unique learners), unlabelled
 - Engineered modelling features: 52 total (46 numeric, 6 categorical)
+- Top single-feature univariate ROC-AUC on pooled training snapshots: days since last mentorship session 0.7724 (measured only on learners with at least one mentorship session), days since last activity 0.7542 (highest absolute correlation 0.3806), 14-day activity count 0.7233, 7-day activity count 0.7116, 14-day total activity minutes 0.7080
 
 ## 5. Five-fold learner-grouped cross-validation results (training snapshots)
 
@@ -120,7 +143,9 @@ All figures below come from the simulated Code Klyro dataset (snapshot date 1 No
 - High risk band: 8,417 enrolments (38.99 percent, mean probability 0.7997)
 - Medium risk band: 4,279 enrolments (19.82 percent, mean probability 0.2299)
 - Low risk band: 8,893 enrolments (41.19 percent, mean probability 0.0547)
-- Monitoring PSI (1 November vs training): predicted probability 1.6984, days since enrolment 1.6027, days in current module 1.2100, days since last activity 1.1410, 28-day activity count 0.4950, mentorship session count 0.0271 (elevated PSI reflects the simulated export tapering daily events from 14,222 on 26 October down to 2,148 on 31 October and 8 on 1 November)
+- High-band share by pathway: Data Analyst 3,712 of 9,395 (39.51 percent), Web Developer 3,104 of 8,364 (37.11 percent), Python Foundations 1,601 of 3,830 (41.80 percent)
+- High-band share by learner type: Professional 3,470 of 9,054 (38.33 percent), Student 2,918 of 7,348 (39.71 percent), Organizational 2,029 of 5,187 (39.12 percent)
+- Monitoring PSI (1 November vs training): predicted probability 1.6984, days since enrolment 1.6027, days in current module 1.2100, days since last activity 1.1410, 28-day activity count 0.4950, pathway completion share 0.2220, 14-day activity count 0.1736, mentorship session count 0.0271 (elevated PSI reflects the simulated export tapering daily events from 14,222 on 26 October down to 2,148 on 31 October and 8 on 1 November)
 
 ## 11. Dropout window sensitivity (appendix)
 

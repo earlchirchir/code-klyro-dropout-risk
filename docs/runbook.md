@@ -29,7 +29,7 @@ Run the notebooks top to bottom in exact order using the configured Jupyter kern
 4. notebooks/04_feature_engineering.ipynb: builds the pooled training feature table, held-out test feature table, and latest scoring feature table (data/processed/scoring_features_latest.parquet), and runs temporal leakage checks.
 5. notebooks/05_modelling.ipynb: runs 5-fold grouped cross-validation, hyperparameter tuning, imbalance weighting comparison, out-of-fold threshold selection, and saves model/dropout_model.joblib, model/feature_list.json, and model/thresholds.json.
 6. notebooks/06_validation.ipynb: scores the held-out test snapshot once, computes all evaluation metrics, curves, calibration, permutation importance, subgroup checks, and exports the ranked test list and model/evaluation_summary.json.
-7. notebooks/07_deployment_and_monitoring.ipynb: scores the latest eligible enrolments, writes the latest ranked CSV to reports/, and records monitoring baselines.
+7. notebooks/07_deployment_and_monitoring.ipynb: scores the latest eligible enrolments and writes the latest risk band summary and PSI drift baseline to reports/.
 8. notebooks/appendix_dropout_window_sensitivity.ipynb: repeats label generation and model scoring for 14-day and 30-day inactivity windows for sensitivity comparison.
 
 ## 3. Running the local Streamlit dashboard
@@ -61,7 +61,7 @@ When a new monthly platform JSON export arrives:
 Track the following checks at each monthly rescoring cycle and once 21-day forward outcomes mature:
 
 1. Data volume and schema check: verify all 12 modelling tables load with zero orphan foreign keys and expected column schemas.
-2. Feature drift check (Population Stability Index, PSI): compute PSI on top predictors (days since last activity, 14-day and 28-day activity counts, pathway completion share, days since last mentorship session) against the training baseline. Investigate if PSI exceeds 0.10; trigger retraining if PSI exceeds 0.25 on two or more core features.
+2. Feature drift check (Population Stability Index, PSI): compute PSI on predicted dropout probability and the seven monitored predictors (days since last activity, 14-day and 28-day activity counts, pathway completion share, days since enrolment, days in current module, and mentorship session count) against the training baseline. Investigate if PSI exceeds 0.10; trigger retraining if PSI exceeds 0.25 on two or more core features.
 3. Score distribution shift: compare the share of active enrolments assigned to the High risk band against the training baseline of roughly 10 percent. Investigate if the High band share moves below 6 percent or above 16 percent.
 4. Realised performance check (21 days after scoring): join matured dropout outcomes back to scored snapshots. Trigger retraining if held-out PR-AUC drops by more than 0.05 below the test baseline, ROC-AUC drops below 0.80, or observed dropout rate in the High risk band falls below 2.5 times the overall base rate.
 5. Scheduled refresh: retrain at least once per quarter on the two most recent complete historical snapshots (holding out the newest complete snapshot for out-of-time validation), and update model/thresholds.json from out-of-fold training scores only.
