@@ -280,7 +280,7 @@ def tune_pipeline(
         scoring="average_precision",
         cv=sgkf,
         random_state=random_state,
-        n_jobs=-1,
+        n_jobs=1,
         refit=True,
         return_train_score=False,
     )
