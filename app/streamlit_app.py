@@ -166,6 +166,10 @@ def main() -> None:
         f"Medium >= {thresholds['medium_risk_min_prob']:.4f}, "
         f"Low < {thresholds['medium_risk_min_prob']:.4f}."
     )
+    st.caption(
+        "On the 1 November snapshot activity thins out at the end of the export, "
+        "so High band volumes are inflated. Use the ranking rather than the counts. See the model card."
+    )
 
     # Ranked table and JSON export
     st.subheader("Ranked at-risk enrolments")
