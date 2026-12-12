@@ -1,0 +1,205 @@
+{
+  "test_snapshot": "2026-10-10",
+  "selected_model": "Tuned LightGBM (unweighted)",
+  "metrics": {
+    "threshold": 0.13,
+    "accuracy": 0.8961933582862148,
+    "precision": 0.5547734271887373,
+    "recall": 0.8122383252818035,
+    "f1": 0.6592602274212521,
+    "f2": 0.7432512082989509,
+    "roc_auc": 0.944444546876556,
+    "pr_auc": 0.8247794591001025,
+    "brier_score": 0.0446619075397962,
+    "precision_top_10pct": 0.8296178343949044,
+    "recall_top_10pct": 0.6711755233494364,
+    "precision_top_20pct": 0.5132391001393589,
+    "recall_top_20pct": 0.8302737520128824,
+    "tn": 19985,
+    "fp": 2024,
+    "fn": 583,
+    "tp": 2522,
+    "n_samples": 25114,
+    "n_positives": 3105,
+    "positive_rate": 0.12363621884208012,
+    "test_snapshot_date": "2026-10-10",
+    "agreement_with_supplied_flag": 0.9947439675081627
+  },
+  "risk_bands": [
+    {
+      "risk_band": "High",
+      "enrolments": 2474,
+      "share_of_enrolments": 0.09851079079397945,
+      "observed_dropouts": 2077,
+      "observed_dropout_rate": 0.8395311236863379,
+      "share_of_all_dropouts": 0.6689210950080515,
+      "mean_predicted_prob": 0.8135119674700755
+    },
+    {
+      "risk_band": "Medium",
+      "enrolments": 2072,
+      "share_of_enrolments": 0.082503782750657,
+      "observed_dropouts": 445,
+      "observed_dropout_rate": 0.21476833976833976,
+      "share_of_all_dropouts": 0.143317230273752,
+      "mean_predicted_prob": 0.21425590892808816
+    },
+    {
+      "risk_band": "Low",
+      "enrolments": 20568,
+      "share_of_enrolments": 0.8189854264553635,
+      "observed_dropouts": 583,
+      "observed_dropout_rate": 0.028345001944768574,
+      "share_of_all_dropouts": 0.18776167471819646,
+      "mean_predicted_prob": 0.02783613236395515
+    }
+  ],
+  "top_10_features": [
+    {
+      "feature": "days_in_current_module",
+      "label": "Days in current module",
+      "importance_mean": 0.24708070652793873,
+      "importance_std": 0.0044169433980012236
+    },
+    {
+      "feature": "days_since_last_assessment",
+      "label": "Days since last assessment",
+      "importance_mean": 0.14783754040371455,
+      "importance_std": 0.006085737283000412
+    },
+    {
+      "feature": "days_since_last_activity",
+      "label": "Days since last activity",
+      "importance_mean": 0.08575294652577559,
+      "importance_std": 0.003153588390869915
+    },
+    {
+      "feature": "assessment_retake_count",
+      "label": "Assessment retakes",
+      "importance_mean": 0.08406195099541884,
+      "importance_std": 0.0015682388215146187
+    },
+    {
+      "feature": "days_since_last_project",
+      "label": "Days since last project submission",
+      "importance_mean": 0.06176906593852191,
+      "importance_std": 0.0021878723935982404
+    },
+    {
+      "feature": "days_since_enrollment",
+      "label": "Days since enrolment",
+      "importance_mean": 0.04020781140248253,
+      "importance_std": 0.001247969766316631
+    },
+    {
+      "feature": "days_since_last_session",
+      "label": "Days since last mentorship session",
+      "importance_mean": 0.03940771956500799,
+      "importance_std": 0.0012150606661222153
+    },
+    {
+      "feature": "assessment_last_score",
+      "label": "Last assessment score",
+      "importance_mean": 0.03468717808516027,
+      "importance_std": 0.0009964501582314558
+    },
+    {
+      "feature": "modules_started",
+      "label": "Modules started",
+      "importance_mean": 0.028969268502598025,
+      "importance_std": 0.0009520914767142728
+    },
+    {
+      "feature": "weekly_hours_goal",
+      "label": "Weekly hours goal",
+      "importance_mean": 0.019150261310188182,
+      "importance_std": 0.000850950596079899
+    }
+  ],
+  "subgroup_metrics": [
+    {
+      "subgroup_column": "learner_type",
+      "subgroup_value": "Professional",
+      "n_samples": 10984,
+      "n_positives": 1411,
+      "positive_rate": 0.12845957756737073,
+      "accuracy": 0.8874726875455208,
+      "precision": 0.5412930627654554,
+      "recall": 0.8128986534372785,
+      "f1": 0.6498583569405099,
+      "roc_auc": 0.9417939422260355,
+      "pr_auc": 0.8248147840571813,
+      "precision_top_10pct": 0.8535031847133758
+    },
+    {
+      "subgroup_column": "learner_type",
+      "subgroup_value": "Student",
+      "n_samples": 8920,
+      "n_positives": 1221,
+      "positive_rate": 0.13688340807174887,
+      "accuracy": 0.8882286995515695,
+      "precision": 0.5627099664053752,
+      "recall": 0.8230958230958231,
+      "f1": 0.6684403059527768,
+      "roc_auc": 0.9460548765653323,
+      "pr_auc": 0.8324805478340355,
+      "precision_top_10pct": 0.8710762331838565
+    },
+    {
+      "subgroup_column": "learner_type",
+      "subgroup_value": "Organizational",
+      "n_samples": 5210,
+      "n_positives": 473,
+      "positive_rate": 0.09078694817658349,
+      "accuracy": 0.928214971209213,
+      "precision": 0.5772230889235569,
+      "recall": 0.7822410147991543,
+      "f1": 0.6642728904847397,
+      "roc_auc": 0.9437985611896094,
+      "pr_auc": 0.8058049507847432,
+      "precision_top_10pct": 0.6756238003838771
+    },
+    {
+      "subgroup_column": "pathway_name",
+      "subgroup_value": "Data Analyst",
+      "n_samples": 10833,
+      "n_positives": 1279,
+      "positive_rate": 0.11806517123603803,
+      "accuracy": 0.896981445582941,
+      "precision": 0.5431445209105347,
+      "recall": 0.8021892103205629,
+      "f1": 0.6477272727272727,
+      "roc_auc": 0.9423515532384701,
+      "pr_auc": 0.8150480156530436,
+      "precision_top_10pct": 0.7998154981549815
+    },
+    {
+      "subgroup_column": "pathway_name",
+      "subgroup_value": "Web Developer",
+      "n_samples": 9667,
+      "n_positives": 1159,
+      "positive_rate": 0.11989241750284473,
+      "accuracy": 0.8936588393503673,
+      "precision": 0.5378831694621168,
+      "recall": 0.8024158757549612,
+      "f1": 0.6440443213296398,
+      "roc_auc": 0.9375462184908038,
+      "pr_auc": 0.8114570335870793,
+      "precision_top_10pct": 0.8086866597724922
+    },
+    {
+      "subgroup_column": "pathway_name",
+      "subgroup_value": "Python Foundations",
+      "n_samples": 4614,
+      "n_positives": 667,
+      "positive_rate": 0.1445600346770698,
+      "accuracy": 0.899653229302124,
+      "precision": 0.6099137931034483,
+      "recall": 0.848575712143928,
+      "f1": 0.709717868338558,
+      "roc_auc": 0.9596505269027508,
+      "pr_auc": 0.866675058476253,
+      "precision_top_10pct": 0.9134199134199135
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "chosen_variant": "Tuned LightGBM (unweighted)",
+  "best_params": {
+    "subsample": 1.0,
+    "reg_lambda": 0.0,
+    "reg_alpha": 5.0,
+    "num_leaves": 47,
+    "n_estimators": 300,
+    "min_child_samples": 100,
+    "learning_rate": 0.08,
+    "colsample_bytree": 0.6
+  },
+  "thresholds": {
+    "decision_threshold": 0.13,
+    "threshold_rule": "Maximum F2 score on 5-fold out-of-fold training predictions",
+    "oof_best_fbeta": 0.7444,
+    "medium_risk_min_prob": 0.13,
+    "high_risk_min_prob": 0.3822,
+    "band_rule": "High: top 10% of out-of-fold scores (probability >= 0.3822); Medium: decision threshold to High cut-off (0.1300 to 0.3822); Low: below decision threshold (< 0.1300)",
+    "selected_model": "Tuned LightGBM (unweighted)",
+    "hyperparameters": {
+      "subsample": 1.0,
+      "reg_lambda": 0.0,
+      "reg_alpha": 5.0,
+      "num_leaves": 47,
+      "n_estimators": 300,
+      "min_child_samples": 100,
+      "learning_rate": 0.08,
+      "colsample_bytree": 0.6
+    }
+  },
+  "cv_model_comparison": [
+    {
+      "model": "Majority class baseline",
+      "cv_pr_auc_mean": 0.12593904627503533,
+      "cv_pr_auc_std": 3.826147036142483e-05,
+      "cv_roc_auc_mean": 0.5,
+      "cv_roc_auc_std": 0.0,
+      "brier_score": 0.12593904729383643,
+      "precision_top_10pct": 0.09154929577464789,
+      "recall_top_10pct": 0.07269954245043213,
+      "precision_top_20pct": 0.10061886470337175
+    },
+    {
+      "model": "One-feature recency rule",
+      "cv_pr_auc_mean": 0.3992006211591429,
+      "cv_pr_auc_std": 0.010684679324986866,
+      "cv_roc_auc_mean": 0.7542320606585177,
+      "cv_roc_auc_std": 0.008746644673075015,
+      "brier_score": 0.18757526594833585,
+      "precision_top_10pct": 0.4722577891591976,
+      "recall_top_10pct": 0.37502118285036434,
+      "precision_top_20pct": 0.3420827998292787
+    },
+    {
+      "model": "Logistic regression",
+      "cv_pr_auc_mean": 0.6214479360959816,
+      "cv_pr_auc_std": 0.017472055460923973,
+      "cv_roc_auc_mean": 0.8431032430197695,
+      "cv_roc_auc_std": 0.010000127098503172,
+      "brier_score": 0.14407066660100548,
+      "precision_top_10pct": 0.6617584293640631,
+      "recall_top_10pct": 0.5255041518386714,
+      "precision_top_20pct": 0.4338454972257789
+    },
+    {
+      "model": "Random forest",
+      "cv_pr_auc_mean": 0.7572061748927207,
+      "cv_pr_auc_std": 0.00940583787858501,
+      "cv_roc_auc_mean": 0.913760852295009,
+      "cv_roc_auc_std": 0.005618625665293622,
+      "brier_score": 0.09757498787630635,
+      "precision_top_10pct": 0.7688860435339309,
+      "recall_top_10pct": 0.610574478901881,
+      "precision_top_20pct": 0.4927443448570209
+    },
+    {
+      "model": "Histogram gradient boosting",
+      "cv_pr_auc_mean": 0.8084430151516855,
+      "cv_pr_auc_std": 0.01110928576287766,
+      "cv_roc_auc_mean": 0.9329891090699881,
+      "cv_roc_auc_std": 0.00469982712310302,
+      "brier_score": 0.08108757223311902,
+      "precision_top_10pct": 0.8211694408877508,
+      "recall_top_10pct": 0.6520928656159973,
+      "precision_top_20pct": 0.514404609475032
+    },
+    {
+      "model": "LightGBM",
+      "cv_pr_auc_mean": 0.8161819108739896,
+      "cv_pr_auc_std": 0.00942453910788199,
+      "cv_roc_auc_mean": 0.9355147081035364,
+      "cv_roc_auc_std": 0.003939091369217049,
+      "brier_score": 0.07372382536123138,
+      "precision_top_10pct": 0.8309859154929577,
+      "recall_top_10pct": 0.6598881545500762,
+      "precision_top_20pct": 0.5201664532650448
+    }
+  ],
+  "imbalance_comparison": [
+    {
+      "variant": "Tuned LightGBM (balanced weights)",
+      "cv_pr_auc_mean": 0.8192734011967234,
+      "cv_pr_auc_std": 0.008617547225800964,
+      "cv_roc_auc_mean": 0.9365284076557338,
+      "brier_score": 0.06467800955627673,
+      "decision_threshold": 0.405,
+      "oof_precision": 0.5541254883934728,
+      "oof_recall": 0.8171496356549738,
+      "oof_f1": 0.6604122440594399,
+      "oof_f2": 0.7463009967188757,
+      "precision_top_10pct": 0.831839521980367,
+      "recall_top_10pct": 0.6605660057617353,
+      "precision_top_20pct": 0.5229406743491251
+    },
+    {
+      "variant": "Tuned LightGBM (unweighted)",
+      "cv_pr_auc_mean": 0.8214135735309902,
+      "cv_pr_auc_std": 0.0075972382783291,
+      "cv_roc_auc_mean": 0.9372437515295324,
+      "brier_score": 0.045741143063653414,
+      "decision_threshold": 0.13,
+      "oof_precision": 0.5507146941109206,
+      "oof_recall": 0.8161328588374852,
+      "oof_f1": 0.6576539669534344,
+      "oof_f2": 0.7443815883025751,
+      "precision_top_10pct": 0.8350405463081519,
+      "recall_top_10pct": 0.6631079478054567,
+      "precision_top_20pct": 0.5219803670507895
+    }
+  ]
+}

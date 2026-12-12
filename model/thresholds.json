@@ -1,0 +1,19 @@
+{
+  "decision_threshold": 0.13,
+  "threshold_rule": "Maximum F2 score on 5-fold out-of-fold training predictions",
+  "oof_best_fbeta": 0.7444,
+  "medium_risk_min_prob": 0.13,
+  "high_risk_min_prob": 0.3822,
+  "band_rule": "High: top 10% of out-of-fold scores (probability >= 0.3822); Medium: decision threshold to High cut-off (0.1300 to 0.3822); Low: below decision threshold (< 0.1300)",
+  "selected_model": "Tuned LightGBM (unweighted)",
+  "hyperparameters": {
+    "subsample": 1.0,
+    "reg_lambda": 0.0,
+    "reg_alpha": 5.0,
+    "num_leaves": 47,
+    "n_estimators": 300,
+    "min_child_samples": 100,
+    "learning_rate": 0.08,
+    "colsample_bytree": 0.6
+  }
+}
