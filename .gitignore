@@ -6,7 +6,6 @@ data/raw/
 data/interim/
 data/processed/*
 !data/processed/scoring_features_latest.parquet
-!data/processed/scoring_features_latest.csv.gz
 
 # Secrets
 .streamlit/secrets.toml

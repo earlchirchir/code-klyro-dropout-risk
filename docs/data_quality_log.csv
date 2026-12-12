@@ -1,0 +1,16 @@
+step_order,table_name,issue_type,action_taken,rows_before,rows_after,rows_affected,notes
+1,Learners,email_collisions_and_pii,Logged shared emails without deduplicating by email and dropped full_name and email,52843,52843,19836,6839 distinct email addresses shared across 19836 learners
+2,Learners,inconsistent_labels,Standardised lowercase learner_type variants to title case,52843,52843,457,"Mapped to Professional, Student, and Organizational"
+3,Learners,inconsistent_labels,Mapped 18 acquisition_channel variants to 7 standard channels,52843,52843,7927,"Channels: Organization invite, Social media, Organic search, Paid ads, Referral, Newsletter, Admin bulk upload"
+4,Learners,inconsistent_labels,Standardised country code and lowercase variants to full country names,52843,52843,2080,Retained 1599 missing country values (3.03%) for pipeline imputation
+5,Learners,valid_category_vs_missing,Preserved literal string None as a valid prior_experience category separate from true nulls,52843,52843,2115,19771 learners have prior_experience None; 2115 (4.00%) are true nulls for pipeline imputation
+6,Learners,missing_values,Retained missing weekly_hours_goal values for training-only pipeline imputation,52843,52843,1053,1053 missing values (1.99%); observed range 0.5 to 20.0
+7,Learner_Activity,exact_duplicates,Removed exact duplicate activity rows identical apart from activity_id,1830653,1819739,10914,"Retained 1,819,739 unique activity rows"
+8,Learner_Activity,inconsistent_labels,Trimmed whitespace and lowercased activity_type labels,1819739,1819739,14748,"Standardised to login, exercise, lesson_view, project, and forum"
+9,Learner_Activity,missing_values,Retained missing activity duration_minutes values as nulls (treated as zero minutes in window sums while preserving activity counts),1819739,1819739,17904,17904 missing duration rows (0.98%)
+10,Learner_Activity,outliers,Capped activity duration_minutes at the 99th percentile (95.0 minutes),1819739,1819739,17736,Original maximum was 720.0 minutes; no rows deleted
+11,Module_Progress,outliers,Capped module time_spent_minutes at the 99th percentile (589.0 minutes),251656,251656,2510,Original maximum was 7476.0 minutes; no rows deleted
+12,Mentorship_Sessions,missing_values,Retained missing learner_rating values and added a missing-rating indicator in feature engineering,88704,88704,53115,53115 sessions without ratings (59.88%)
+13,Learners,mentor_assignment_without_sessions,Retained has_mentor flag and added session-based features to distinguish assigned vs active mentorship,52843,52843,2371,2371 learners have has_mentor true with zero mentorship sessions
+14,Enrollments,never_started_enrollments,Retained enrolments with no activity and no module progress,54864,54864,3928,3928 enrolments (7.16%) never recorded any activity or module progress
+15,Mentors,pii_and_leakage_field,Dropped mentor_name and snapshot active_learners count from cleaned reference table,100,100,100,Prevents snapshot leakage from current mentor caseload
