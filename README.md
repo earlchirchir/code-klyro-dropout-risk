@@ -2,7 +2,7 @@
 
 Supervised early-warning model and local mentor prioritisation dashboard estimating each active learner's probability of dropping out (21 or more days without activity while the pathway remains incomplete) early enough for mentor intervention.
 
-All data used in this project is simulated EdTech platform data (snapshot date 1 November 2026, UTC). Raw JSON archives and interim CSV exports are excluded from version control; to rebuild the full pipeline from scratch, place the archive named Code Klyro.zip inside data/raw/. A fresh clone can run the local Streamlit dashboard and inspect saved evaluation artefacts immediately because the trained model, thresholds, evaluation reports, and pseudonymised latest scoring feature table are tracked in git.
+All data used in this project is simulated EdTech platform data (snapshot date 1 November 2026, UTC). Raw JSON archives and interim CSV exports are excluded from version control; to rebuild the full pipeline from scratch, place the archive named Code Klyro.zip inside data/raw/. Notebook 06 and the Streamlit app run directly from a fresh clone because the trained model, thresholds, evaluation reports, held-out test feature table, and pseudonymised latest scoring feature table are tracked in git, whereas the other notebooks require the raw zip.
 
 ## Headline held-out test results (10 October 2026 snapshot)
 
