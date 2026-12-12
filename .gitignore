@@ -1,0 +1,24 @@
+# Project brief (local only)
+ANTIGRAVITY_BRIEF.md
+
+# Data directories
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/scoring_features_latest.parquet
+!data/processed/scoring_features_latest.csv.gz
+
+# Secrets
+.streamlit/secrets.toml
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db
